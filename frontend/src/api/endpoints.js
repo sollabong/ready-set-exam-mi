@@ -11,8 +11,9 @@ export const Endpoints = {
   changePassword: (oldPassword, newPassword) =>
     api.put('/auth/password', { oldPassword, newPassword }),
 
-  updateProgress: (data) => api.post('/update-progress.php', data),
-  getProgress: (userId) => api.get(`/get-progress.php?user_id=${userId}`),
+  updateProgress: (taskId, status) =>
+    api.put(`/progress/${taskId}`, { status }),
+  getProgress: () => api.get('/progress'),
 
-  getUserStats: (userId) => api.get(`/get-user-stats.php?user_id=${userId}`),
+  getUserStats: () => api.get('/progress/stats'),
 };

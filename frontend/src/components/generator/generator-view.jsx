@@ -10,7 +10,7 @@ const GeneratorView = ({ subject, user }) => {
 
   useEffect(() => {
     Endpoints.getTasks(subject.id).then((res) => setTasks(res.data));
-    Endpoints.getProgress(user.id).then((res) => {
+    Endpoints.getProgress().then((res) => {
       const map = {};
       res.data.forEach((item) => (map[item.task_id] = item.status));
       setProgressMap(map);
@@ -18,11 +18,7 @@ const GeneratorView = ({ subject, user }) => {
   }, [subject.id, user.id]);
 
   const handleStatusUpdate = async (taskId, newStatus) => {
-    await Endpoints.updateProgress({
-      user_id: user.id,
-      task_id: taskId,
-      status: newStatus,
-    });
+    await Endpoints.updateProgress(taskId, newStatus);
     setProgressMap((prev) => ({ ...prev, [taskId]: newStatus }));
   };
 

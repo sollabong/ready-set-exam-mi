@@ -23,3 +23,11 @@ CREATE TABLE IF NOT EXISTS tasks (
   answer TEXT NOT NULL,
   explain TEXT
 );
+
+CREATE TABLE IF NOT EXISTS user_task_progress (
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  task_id INTEGER NOT NULL REFERENCES tasks (id) ON DELETE CASCADE,
+  status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'learned', 'repeat')),
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, task_id)
+);

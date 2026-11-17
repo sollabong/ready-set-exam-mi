@@ -14,7 +14,7 @@ const Dashboard = ({ user, onLogout }) => {
 
   useEffect(() => {
     if (user) {
-      Endpoints.getUserStats(user.id).then((res) => {
+      Endpoints.getUserStats().then((res) => {
         setStats(res.data);
         console.log('Felhasználói statisztikák:', res.data);
       });
