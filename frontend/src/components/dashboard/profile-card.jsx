@@ -19,18 +19,18 @@ const ProfileCard = ({ user, onLogout }) => {
   };
 
   const handlePasswordChange = async () => {
-  const oldPass = prompt("Add meg a régi jelszavad:");
-  const newPass = prompt("Add meg az új jelszavad:");
+    const oldPass = prompt('Add meg a régi jelszavad:');
+    const newPass = prompt('Add meg az új jelszavad:');
 
-  if (oldPass && newPass) {
-    try {
-      await Endpoints.changePassword(user.id, oldPass, newPass);
-      alert("Jelszó sikeresen módosítva!");
-    } catch (err) {
-      alert(err.response?.data?.error || "Hiba történt a módosítás során.");
+    if (oldPass && newPass) {
+      try {
+        await Endpoints.changePassword(user.id, oldPass, newPass);
+        alert('Jelszó sikeresen módosítva!');
+      } catch (err) {
+        alert(err.response?.data?.error || 'Hiba történt a módosítás során.');
+      }
     }
-  }
-};
+  };
 
   return (
     <div className="profile-card">

@@ -16,6 +16,7 @@ const LoginModal = ({ isOpen, onClose, setUser }) => {
 
       setUser(userData);
       localStorage.setItem('user', JSON.stringify(userData));
+      localStorage.setItem('token', response.data.token);
 
       onClose();
     } catch (err) {

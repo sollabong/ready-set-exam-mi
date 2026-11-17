@@ -5,8 +5,8 @@ export const Endpoints = {
 
   getTasks: (subjectId) => api.get(`/get-tasks.php?subject_id=${subjectId}`),
 
-  login: (credentials) => api.post('/login.php', credentials),
-  register: (userData) => api.post('/register.php', userData),
+  login: (credentials) => api.post('/auth/login', credentials),
+  register: (userData) => api.post('/auth/register', userData),
   deleteUser: (userId) => {
     return api.delete('/delete-account.php', {
       data: { user_id: userId },

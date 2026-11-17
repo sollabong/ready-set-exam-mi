@@ -11,11 +11,11 @@ const SignUpModal = ({ isOpen, onClose, setUser }) => {
   const handleRegister = async (e) => {
     e.preventDefault();
     try {
-      await Endpoints.register({ email, password });
-      const loginResponse = await Endpoints.login({ email, password });
-      const userData = loginResponse.data.user;
+      const response = await Endpoints.register({ email, password });
+      const userData = response.data.user;
       setUser(userData);
       localStorage.setItem('user', JSON.stringify(userData));
+      localStorage.setItem('token', response.data.token);
 
       onClose();
     } catch (err) {
@@ -39,7 +39,7 @@ const SignUpModal = ({ isOpen, onClose, setUser }) => {
             type="password"
             placeholder="Jelszó"
             value={password}
-            onChange={(e) => setPassword(e.target.value)} // Fontos: frissítjük az állapotot
+            onChange={(e) => setPassword(e.target.value)}
             required
           />
           <button type="submit" className="login-btn">

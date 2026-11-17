@@ -12,7 +12,7 @@ const GeneratorView = ({ subject, user }) => {
     Endpoints.getTasks(subject.id).then((res) => setTasks(res.data));
     Endpoints.getProgress(user.id).then((res) => {
       const map = {};
-      res.data.forEach(item => map[item.task_id] = item.status);
+      res.data.forEach((item) => (map[item.task_id] = item.status));
       setProgressMap(map);
     });
   }, [subject.id, user.id]);
@@ -23,7 +23,7 @@ const GeneratorView = ({ subject, user }) => {
       task_id: taskId,
       status: newStatus,
     });
-    setProgressMap(prev => ({ ...prev, [taskId]: newStatus }));
+    setProgressMap((prev) => ({ ...prev, [taskId]: newStatus }));
   };
 
   const handleGenerate = () => {
