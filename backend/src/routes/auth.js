@@ -21,11 +21,9 @@ router.post('/register', (req, res) => {
   }
 
   if (password.length < 6) {
-    return res
-      .status(400)
-      .json({
-        error: 'A jelszónak legalább 6 karakter hosszúnak kell lennie!',
-      });
+    return res.status(400).json({
+      error: 'A jelszónak legalább 6 karakter hosszúnak kell lennie!',
+    });
   }
 
   const existing = db
@@ -77,6 +75,47 @@ router.post('/login', (req, res) => {
 
 router.get('/me', requireAuth, (req, res) => {
   res.json({ user: req.user });
+});
+
+router.put('/password', requireAuth, (req, res) => {
+  const { oldPassword, newPassword } = req.body;
+
+  if (!oldPassword || !newPassword) {
+    return res.status(400).json({ error: 'Hiányzó adatok!' });
+  }
+
+  if (newPassword.length < 6) {
+    return res
+      .status(400)
+      .json({
+        error: 'Az új jelszónak legalább 6 karakter hosszúnak kell lennie!',
+      });
+  }
+
+  const user = db
+    .prepare('SELECT password_hash FROM users WHERE id = ?')
+    .get(req.user.id);
+
+  if (!user) {
+    return res.status(404).json({ error: 'Felhasználó nem található!' });
+  }
+
+  if (!bcrypt.compareSync(oldPassword, user.password_hash)) {
+    return res.status(401).json({ error: 'A régi jelszó helytelen!' });
+  }
+
+  const newHash = bcrypt.hashSync(newPassword, 10);
+  db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(
+    newHash,
+    req.user.id
+  );
+
+  res.json({ message: 'Jelszó sikeresen módosítva!' });
+});
+
+router.delete('/me', requireAuth, (req, res) => {
+  db.prepare('DELETE FROM users WHERE id = ?').run(req.user.id);
+  res.json({ message: 'Fiók törölve.' });
 });
 
 export default router;

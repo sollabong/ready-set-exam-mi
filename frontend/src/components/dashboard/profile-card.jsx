@@ -9,11 +9,11 @@ const ProfileCard = ({ user, onLogout }) => {
       )
     ) {
       try {
-        await Endpoints.deleteUser(user.id);
+        await Endpoints.deleteUser();
         alert('Fiókod törölve lett.');
         onLogout();
       } catch (err) {
-        alert('Hiba történt a törlés során.', err);
+        alert(err.response?.data?.error || 'Hiba történt a törlés során.');
       }
     }
   };
@@ -24,7 +24,7 @@ const ProfileCard = ({ user, onLogout }) => {
 
     if (oldPass && newPass) {
       try {
-        await Endpoints.changePassword(user.id, oldPass, newPass);
+        await Endpoints.changePassword(oldPass, newPass);
         alert('Jelszó sikeresen módosítva!');
       } catch (err) {
         alert(err.response?.data?.error || 'Hiba történt a módosítás során.');
