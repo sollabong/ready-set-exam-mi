@@ -1,7 +1,7 @@
 import api from './api';
 
 export const Endpoints = {
-  getSubjects: () => api.get('/get-subjects.php'),
+  getSubjects: () => api.get('/subjects'),
 
   getTasks: (subjectId) => api.get(`/get-tasks.php?subject_id=${subjectId}`),
 
@@ -13,12 +13,12 @@ export const Endpoints = {
     });
   },
   changePassword: (userId, oldPassword, newPassword) => {
-  return api.post('/update-password.php', {
-    user_id: userId,
-    old_password: oldPassword,
-    new_password: newPassword
-  });
-},
+    return api.post('/update-password.php', {
+      user_id: userId,
+      old_password: oldPassword,
+      new_password: newPassword,
+    });
+  },
 
   updateProgress: (data) => api.post('/update-progress.php', data),
   getProgress: (userId) => api.get(`/get-progress.php?user_id=${userId}`),

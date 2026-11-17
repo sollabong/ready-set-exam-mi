@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS semesters (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS subjects (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  semester_id INTEGER NOT NULL REFERENCES semesters (id)
+);
