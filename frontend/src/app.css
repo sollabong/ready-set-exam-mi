@@ -1,0 +1,77 @@
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  /* overflow: hidden; */
+}
+
+.main-content {
+  flex: 1;
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-light);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+}
+
+.sign-in-register-btn-group {
+  display: flex;
+  gap: var(--spacing-lg);
+  margin: var(--spacing-lg) auto;
+}
+
+.login-btn,
+.logout-btn {
+  background: none;
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+  padding: 8px 24px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.login-btn:hover,
+.logout-btn:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.register-btn {
+  background: none;
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  padding: 8px 24px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.register-btn:hover {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.dashboard-btn {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 8px 24px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  margin-right: var(--spacing-md);
+}
+
+.dashboard-btn:hover {
+  background-color: transparent;
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+}

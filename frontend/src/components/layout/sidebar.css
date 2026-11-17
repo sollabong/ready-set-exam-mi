@@ -1,0 +1,47 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: var(--sidebar-width);
+  background-color: var(--white);
+  border-right: 1px solid var(--border-color);
+  padding: var(--spacing-lg);
+  padding-right: 0;
+  overflow-y: auto;
+}
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+}
+
+.sidebar-divider {
+  border-top: 1px solid var(--border-color);
+  margin-right: var(--spacing-lg);
+}
+
+.subject-list {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.subject-list li {
+  padding: 10px 0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.subject-list li:hover,
+.subject-list li.active {
+  color: var(--primary-color);
+  font-weight: 600;
+  border-right: 3px solid var(--primary-color);
+  background-color: var(--bg-light);
+}
+
+.semester-label {
+  font-size: 0.8rem;
+  color: var(--accent-color);
+  text-transform: uppercase;
+}
