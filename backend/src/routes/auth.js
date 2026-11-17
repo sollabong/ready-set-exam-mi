@@ -85,11 +85,9 @@ router.put('/password', requireAuth, (req, res) => {
   }
 
   if (newPassword.length < 6) {
-    return res
-      .status(400)
-      .json({
-        error: 'Az új jelszónak legalább 6 karakter hosszúnak kell lennie!',
-      });
+    return res.status(400).json({
+      error: 'Az új jelszónak legalább 6 karakter hosszúnak kell lennie!',
+    });
   }
 
   const user = db

@@ -16,6 +16,10 @@ const schema = fs.readFileSync(
 );
 db.exec(schema);
 
+const tasks = JSON.parse(
+  fs.readFileSync(new URL('./tasks.json', import.meta.url), 'utf8')
+);
+
 const seed = db.transaction(() => {
   const insertSemester = db.prepare(
     'INSERT OR IGNORE INTO semesters (id, name) VALUES (?, ?)'
@@ -23,8 +27,14 @@ const seed = db.transaction(() => {
   const insertSubject = db.prepare(
     'INSERT OR IGNORE INTO subjects (id, name, semester_id) VALUES (?, ?, ?)'
   );
+  const insertTask = db.prepare(
+    'INSERT OR IGNORE INTO tasks (id, subject_id, question, answer, explain) VALUES (?, ?, ?, ?, ?)'
+  );
   for (const s of semesters) insertSemester.run(s.id, s.name);
   for (const s of subjects) insertSubject.run(s.id, s.name, s.semesterId);
+  for (const t of tasks) {
+    insertTask.run(t.id, t.subjectId, t.question, t.answer, t.explain);
+  }
 });
 seed();
 

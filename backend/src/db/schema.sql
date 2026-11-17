@@ -15,3 +15,11 @@ CREATE TABLE IF NOT EXISTS users (
   password_hash TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS tasks (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  subject_id TEXT NOT NULL REFERENCES subjects (id),
+  question TEXT NOT NULL,
+  answer TEXT NOT NULL,
+  explain TEXT
+);

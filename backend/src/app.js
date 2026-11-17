@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import subjectsRouter from './routes/subjects.js';
 import authRouter from './routes/auth.js';
+import tasksRouter from './routes/tasks.js';
 
 const app = express();
 
@@ -11,6 +12,7 @@ app.use(express.json());
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/subjects', subjectsRouter);
 app.use('/api/auth', authRouter);
+app.use('/api/tasks', tasksRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Nem található.' });

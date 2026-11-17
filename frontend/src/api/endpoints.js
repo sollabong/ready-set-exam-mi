@@ -3,7 +3,7 @@ import api from './api';
 export const Endpoints = {
   getSubjects: () => api.get('/subjects'),
 
-  getTasks: (subjectId) => api.get(`/get-tasks.php?subject_id=${subjectId}`),
+  getTasks: (subjectId) => api.get('/tasks', { params: { subjectId } }),
 
   login: (credentials) => api.post('/auth/login', credentials),
   register: (userData) => api.post('/auth/register', userData),

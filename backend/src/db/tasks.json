@@ -1,0 +1,926 @@
+[
+  {
+    "id": 1,
+    "subjectId": "an1",
+    "question": "Számítsd ki az f(x)=x^2 deriváltját!",
+    "answer": "2x",
+    "explain": "A hatványfüggvény szabálya: (x^n)' = n*x^(n-1), így (x^2)' = 2x."
+  },
+  {
+    "id": 2,
+    "subjectId": "an1",
+    "question": "Mi az f(x) = sin(x) deriváltja?",
+    "answer": "cos(x)",
+    "explain": "A szinuszfüggvény deriváltja a koszinuszfüggvény."
+  },
+  {
+    "id": 3,
+    "subjectId": "an1",
+    "question": "Mennyi az f(x) = 5x + 3 függvény határértéke a végtelenben?",
+    "answer": "végtelen",
+    "explain": "Mivel a függvény lineáris és pozitív meredekségű, az értéke a végtelenbe tart."
+  },
+  {
+    "id": 4,
+    "subjectId": "fiz1",
+    "question": "Mi a Newton-féle II. törvény képlete?",
+    "answer": "F = m * a",
+    "explain": "Az erő az egyenlő a tömeg és a gyorsulás szorzatával."
+  },
+  {
+    "id": 5,
+    "subjectId": "fiz1",
+    "question": "Mennyi a vákuumbeli fénysebesség?",
+    "answer": "kb. 300 000 km/s",
+    "explain": "A fénysebesség pontos értéke 299 792 458 m/s."
+  },
+  {
+    "id": 6,
+    "subjectId": "fiz1",
+    "question": "Mi a munka (W) mértékegysége?",
+    "answer": "Joule (J)",
+    "explain": "A munka SI mértékegysége a Joule."
+  },
+  {
+    "id": 7,
+    "subjectId": "prog1",
+    "question": "Mivel deklarálunk egy egész típusú változót C++-ban?",
+    "answer": "int",
+    "explain": "Az 'int' kulcsszóval hozunk létre egész számokat tároló változót."
+  },
+  {
+    "id": 8,
+    "subjectId": "prog1",
+    "question": "Mi az 'endl' funkciója?",
+    "answer": "Sor vége és puffer ürítése",
+    "explain": "Az 'endl' kiír egy újsor karaktert és kiüríti a kimeneti puffert."
+  },
+  {
+    "id": 9,
+    "subjectId": "prog1",
+    "question": "Mi a mutató (pointer) lényege?",
+    "answer": "Memóriacím tárolása",
+    "explain": "A pointer egy olyan változó, amely egy másik változó memóriacímét tárolja."
+  },
+  {
+    "id": 10,
+    "subjectId": "an2",
+    "question": "Mi a határozatlan integrálja az f(x)=1/x függvénynek?",
+    "answer": "ln|x| + C",
+    "explain": "Az 1/x primitív függvénye a természetes logaritmus."
+  },
+  {
+    "id": 11,
+    "subjectId": "an2",
+    "question": "Mire használjuk a parciális integrálást?",
+    "answer": "Szorzat alakú függvények integrálására",
+    "explain": "Az integral u*v' = uv - integral u'*v képletet használjuk."
+  },
+  {
+    "id": 12,
+    "subjectId": "an2",
+    "question": "Mi az f(x)=e^x függvény integrálja?",
+    "answer": "e^x + C",
+    "explain": "Az exponenciális függvény integrálja önmaga."
+  },
+  {
+    "id": 13,
+    "subjectId": "vill",
+    "question": "Mi az Ohm-törvény képlete?",
+    "answer": "U = I * R",
+    "explain": "A feszültség egyenlő az áramerősség és az ellenállás szorzatával."
+  },
+  {
+    "id": 14,
+    "subjectId": "vill",
+    "question": "Mi az elektromos teljesítmény (P) kiszámításának módja?",
+    "answer": "P = U * I",
+    "explain": "A teljesítmény a feszültség és az áramerősség szorzata."
+  },
+  {
+    "id": 15,
+    "subjectId": "vill",
+    "question": "Mi a váltakozó áram rövidítése?",
+    "answer": "AC",
+    "explain": "Az AC (Alternating Current) jelöli a váltakozó áramot."
+  },
+  {
+    "id": 16,
+    "subjectId": "prog2",
+    "question": "Mi a különbség a struct és a class között C++-ban?",
+    "answer": "Az alapértelmezett láthatóság",
+    "explain": "A struct publikus, a class pedig privát alapértelmezett láthatósággal rendelkezik."
+  },
+  {
+    "id": 17,
+    "subjectId": "prog2",
+    "question": "Mi a konstruktor?",
+    "answer": "Objektum inicializáló függvény",
+    "explain": "A konstruktor az objektum létrejöttekor hívódik meg."
+  },
+  {
+    "id": 18,
+    "subjectId": "prog2",
+    "question": "Mi a polimorfizmus?",
+    "answer": "Többalakúság",
+    "explain": "Különböző osztályok objektumai azonos interfészen keresztül érhetőek el."
+  },
+  {
+    "id": 19,
+    "subjectId": "adat",
+    "question": "Mi az SQL jelentése?",
+    "answer": "Structured Query Language",
+    "explain": "Relációs adatbázisok kezelésére szolgáló nyelv."
+  },
+  {
+    "id": 20,
+    "subjectId": "adat",
+    "question": "Mire való a SELECT parancs?",
+    "answer": "Adatok lekérdezésére",
+    "explain": "A SELECT utasítással válogathatunk ki rekordokat az adatbázisból."
+  },
+  {
+    "id": 21,
+    "subjectId": "adat",
+    "question": "Mi a Primary Key?",
+    "answer": "Elsődleges kulcs",
+    "explain": "Egyedi azonosító egy táblán belüli rekordhoz."
+  },
+  {
+    "id": 22,
+    "subjectId": "valsz",
+    "question": "Mi a valószínűség értéktartománya?",
+    "answer": "[0, 1]",
+    "explain": "Egy esemény bekövetkezésének valószínűsége 0 és 1 közötti szám."
+  },
+  {
+    "id": 23,
+    "subjectId": "valsz",
+    "question": "Mi a független esemény?",
+    "answer": "Ha egyik hatása nincs a másikra",
+    "explain": "A két esemény együttes valószínűsége a szorzatukkal egyenlő."
+  },
+  {
+    "id": 24,
+    "subjectId": "valsz",
+    "question": "Mennyi az eseménytér (biztos esemény) valószínűsége?",
+    "answer": "1",
+    "explain": "A biztosan bekövetkező esemény valószínűsége mindig 1."
+  },
+  {
+    "id": 25,
+    "subjectId": "ang2",
+    "question": "Mi a 'deadlock' magyar jelentése?",
+    "answer": "Holtpont",
+    "explain": "Informatikában két folyamat egymásra várakozik, így megáll a rendszer."
+  },
+  {
+    "id": 26,
+    "subjectId": "ang2",
+    "question": "Hogyan mondjuk angolul, hogy 'szoftverfejlesztő'?",
+    "answer": "Software Developer",
+    "explain": "A fejlesztőt developernek hívjuk."
+  },
+  {
+    "id": 27,
+    "subjectId": "ang2",
+    "question": "Mi az 'input' ellentéte?",
+    "answer": "Output",
+    "explain": "A bemenetet 'inputnak', a kimenetet 'outputnak' nevezzük."
+  },
+  {
+    "id": 28,
+    "subjectId": "web1",
+    "question": "Mire való a PHP?",
+    "answer": "Szerveroldali szkriptek írására",
+    "explain": "A PHP egy szerveroldali programozási nyelv webfejlesztéshez."
+  },
+  {
+    "id": 29,
+    "subjectId": "web1",
+    "question": "Mi a MySQL szerepe?",
+    "answer": "Adatbázis-kezelés",
+    "explain": "A MySQL egy népszerű relációs adatbázis-kezelő rendszer."
+  },
+  {
+    "id": 30,
+    "subjectId": "web1",
+    "question": "Mi a JavaScript feladata a böngészőben?",
+    "answer": "Dinamikus tartalom létrehozása",
+    "explain": "A JavaScript teszi interaktívvá és élővé a weboldalakat."
+  },
+  {
+    "id": 31,
+    "subjectId": "irtech",
+    "question": "Mi az automatika célja?",
+    "answer": "Folyamatok emberi beavatkozás nélküli irányítása",
+    "explain": "Visszacsatolt rendszerekkel elérni a kívánt kimeneti értéket."
+  },
+  {
+    "id": 32,
+    "subjectId": "irtech",
+    "question": "Mi a PID szabályozó?",
+    "answer": "Arányos-integráló-differenciáló",
+    "explain": "Egy gyakran használt visszacsatolt szabályozási algoritmus."
+  },
+  {
+    "id": 33,
+    "subjectId": "irtech",
+    "question": "Mi az alapjel?",
+    "answer": "A kívánt érték",
+    "explain": "Az a célkitűzés, amelyet a szabályozási körnek el kell érnie."
+  },
+  {
+    "id": 34,
+    "subjectId": "infbizt",
+    "question": "Mi az adathalászat (phishing)?",
+    "answer": "Személyes adatok csalással való megszerzése",
+    "explain": "Hamis e-mailekkel vagy weboldalakkal kérik el a felhasználók adatait."
+  },
+  {
+    "id": 35,
+    "subjectId": "infbizt",
+    "question": "Mi a titkosítás (encryption)?",
+    "answer": "Adatok olvashatatlanná tétele kulccsal",
+    "explain": "Az adatokat algoritmusok segítségével titkosítjuk a védelem érdekében."
+  },
+  {
+    "id": 36,
+    "subjectId": "infbizt",
+    "question": "Mi a kétfaktoros hitelesítés?",
+    "answer": "Két különböző típusú azonosítás",
+    "explain": "Pl. jelszó + SMS kód vagy ujjlenyomat használata."
+  },
+  {
+    "id": 37,
+    "subjectId": "an1",
+    "question": "Számítsd ki az f(x)=x^2 deriváltját!",
+    "answer": "2x",
+    "explain": "A hatványfüggvény szabálya: (x^n)' = n*x^(n-1), így (x^2)' = 2x."
+  },
+  {
+    "id": 38,
+    "subjectId": "an1",
+    "question": "Mi az f(x) = sin(x) deriváltja?",
+    "answer": "cos(x)",
+    "explain": "A szinuszfüggvény deriváltja a koszinuszfüggvény."
+  },
+  {
+    "id": 39,
+    "subjectId": "an1",
+    "question": "Mennyi az f(x) = 5x + 3 függvény határértéke a végtelenben?",
+    "answer": "végtelen",
+    "explain": "Mivel a függvény lineáris és pozitív meredekségű, az értéke a végtelenbe tart."
+  },
+  {
+    "id": 40,
+    "subjectId": "an1",
+    "question": "Mennyi az x^3 függvény deriváltja?",
+    "answer": "3x^2",
+    "explain": "A hatványfüggvény szabálya: 3*x^(3-1) = 3x^2."
+  },
+  {
+    "id": 41,
+    "subjectId": "an1",
+    "question": "Melyik függvény deriváltja 1?",
+    "answer": "f(x) = x",
+    "explain": "Az x deriváltja 1, mert (x^1)' = 1*x^0 = 1."
+  },
+  {
+    "id": 42,
+    "subjectId": "an1",
+    "question": "Mi a koszinusz deriváltja?",
+    "answer": "-sin(x)",
+    "explain": "A koszinuszfüggvény deriváltja a mínusz szinuszfüggvény."
+  },
+  {
+    "id": 43,
+    "subjectId": "an1",
+    "question": "Mi az f(x)=e^x deriváltja?",
+    "answer": "e^x",
+    "explain": "Az e^x deriváltja önmaga."
+  },
+  {
+    "id": 44,
+    "subjectId": "an1",
+    "question": "Mennyi az x^0 deriváltja?",
+    "answer": "0",
+    "explain": "Mivel az x^0 = 1 (konstans), a deriváltja 0."
+  },
+  {
+    "id": 45,
+    "subjectId": "fiz1",
+    "question": "Mi a Newton-féle II. törvény képlete?",
+    "answer": "F = m * a",
+    "explain": "Az erő az egyenlő a tömeg és a gyorsulás szorzatával."
+  },
+  {
+    "id": 46,
+    "subjectId": "fiz1",
+    "question": "Mennyi a vákuumbeli fénysebesség?",
+    "answer": "kb. 300 000 km/s",
+    "explain": "A fénysebesség pontos értéke 299 792 458 m/s."
+  },
+  {
+    "id": 47,
+    "subjectId": "fiz1",
+    "question": "Mi a munka (W) mértékegysége?",
+    "answer": "Joule (J)",
+    "explain": "A munka SI mértékegysége a Joule."
+  },
+  {
+    "id": 48,
+    "subjectId": "fiz1",
+    "question": "Mi a mozgási energia képlete?",
+    "answer": "E = 0.5 * m * v^2",
+    "explain": "A mozgási energia a tömeg és a sebesség négyzetének fele."
+  },
+  {
+    "id": 49,
+    "subjectId": "fiz1",
+    "question": "Mi a gravitációs gyorsulás (g) értéke a Földön?",
+    "answer": "kb. 9.81 m/s^2",
+    "explain": "A földi gravitációs gyorsulás átlagos értéke."
+  },
+  {
+    "id": 50,
+    "subjectId": "fiz1",
+    "question": "Mi a sűrűség (rho) képlete?",
+    "answer": "rho = m / V",
+    "explain": "A sűrűség a tömeg és a térfogat hányadosa."
+  },
+  {
+    "id": 51,
+    "subjectId": "fiz1",
+    "question": "Mi a teljesítmény mértékegysége?",
+    "answer": "Watt (W)",
+    "explain": "A teljesítmény SI egysége a Watt."
+  },
+  {
+    "id": 52,
+    "subjectId": "fiz1",
+    "question": "Mi az impulzus képlete?",
+    "answer": "p = m * v",
+    "explain": "Az impulzus a tömeg és a sebesség szorzata."
+  },
+  {
+    "id": 53,
+    "subjectId": "prog1",
+    "question": "Mivel deklarálunk egy egész típusú változót C++-ban?",
+    "answer": "int",
+    "explain": "Az int kulcsszóval hozunk létre egész számokat tároló változót."
+  },
+  {
+    "id": 54,
+    "subjectId": "prog1",
+    "question": "Mi az endl funkciója?",
+    "answer": "Sor vége és puffer ürítése",
+    "explain": "Az endl kiír egy újsor karaktert és kiüríti a kimeneti puffert."
+  },
+  {
+    "id": 55,
+    "subjectId": "prog1",
+    "question": "Mi a mutató (pointer) lényege?",
+    "answer": "Memóriacím tárolása",
+    "explain": "A pointer egy olyan változó, amely egy másik változó memóriacímét tárolja."
+  },
+  {
+    "id": 56,
+    "subjectId": "prog1",
+    "question": "Mivel deklarálunk karaktert C++-ban?",
+    "answer": "char",
+    "explain": "A char típus tárol egyetlen karaktert."
+  },
+  {
+    "id": 57,
+    "subjectId": "prog1",
+    "question": "Mire való a for ciklus?",
+    "answer": "Ismétlésre",
+    "explain": "Adott számú ismétlésre használjuk a ciklusváltozóval."
+  },
+  {
+    "id": 58,
+    "subjectId": "prog1",
+    "question": "Mi a logikai IGAZ C++-ban?",
+    "answer": "true",
+    "explain": "A bool típus értéke true vagy false."
+  },
+  {
+    "id": 59,
+    "subjectId": "prog1",
+    "question": "Mivel zárjuk le az utasításokat C++-ban?",
+    "answer": ";",
+    "explain": "Minden utasítást pontosvesszővel kell lezárni."
+  },
+  {
+    "id": 60,
+    "subjectId": "prog1",
+    "question": "Mi a tömb lényege?",
+    "answer": "Azonos típusú adatok halmaza",
+    "explain": "Egy tömb egybefüggő memóriahelyeken tárol elemeket."
+  },
+  {
+    "id": 61,
+    "subjectId": "an2",
+    "question": "Mi a határozatlan integrálja az f(x)=1/x függvénynek?",
+    "answer": "ln|x| + C",
+    "explain": "Az 1/x primitív függvénye a természetes logaritmus."
+  },
+  {
+    "id": 62,
+    "subjectId": "an2",
+    "question": "Mire használjuk a parciális integrálást?",
+    "answer": "Szorzat alakú függvények integrálására",
+    "explain": "Az integral u*v' = uv - integral u'*v képletet használjuk."
+  },
+  {
+    "id": 63,
+    "subjectId": "an2",
+    "question": "Mi az f(x)=e^x függvény integrálja?",
+    "answer": "e^x + C",
+    "explain": "Az exponenciális függvény integrálja önmaga."
+  },
+  {
+    "id": 64,
+    "subjectId": "an2",
+    "question": "Mi a konstans C jelentése integráláskor?",
+    "answer": "Integrációs állandó",
+    "explain": "Határozatlan integrálnál adunk hozzá egy tetszőleges konstanst."
+  },
+  {
+    "id": 65,
+    "subjectId": "an2",
+    "question": "Mi az 1 integrálja?",
+    "answer": "x + C",
+    "explain": "Mivel (x)' = 1, ezért az 1 primitív függvénye az x."
+  },
+  {
+    "id": 66,
+    "subjectId": "an2",
+    "question": "Mennyi az x^2 integrálja?",
+    "answer": "x^3 / 3 + C",
+    "explain": "A hatványfüggvény integrálása: x^(n+1) / (n+1)."
+  },
+  {
+    "id": 67,
+    "subjectId": "an2",
+    "question": "Mi a szinusz integrálja?",
+    "answer": "-cos(x) + C",
+    "explain": "A szinuszfüggvény integrálja a mínusz koszinusz."
+  },
+  {
+    "id": 68,
+    "subjectId": "an2",
+    "question": "Mi a 2x függvény integrálja?",
+    "answer": "x^2 + C",
+    "explain": "A 2x primitív függvénye az x^2."
+  },
+  {
+    "id": 69,
+    "subjectId": "vill",
+    "question": "Mi az Ohm-törvény képlete?",
+    "answer": "U = I * R",
+    "explain": "A feszültség egyenlő az áramerősség és az ellenállás szorzatával."
+  },
+  {
+    "id": 70,
+    "subjectId": "vill",
+    "question": "Mi az elektromos teljesítmény (P) kiszámításának módja?",
+    "answer": "P = U * I",
+    "explain": "A teljesítmény a feszültség és az áramerősség szorzata."
+  },
+  {
+    "id": 71,
+    "subjectId": "vill",
+    "question": "Mi a váltakozó áram rövidítése?",
+    "answer": "AC",
+    "explain": "Az AC jelöli a váltakozó áramot."
+  },
+  {
+    "id": 72,
+    "subjectId": "vill",
+    "question": "Mi az ellenállás mértékegysége?",
+    "answer": "Ohm",
+    "explain": "Az ellenállás SI egysége az Ohm."
+  },
+  {
+    "id": 73,
+    "subjectId": "vill",
+    "question": "Mi a kapacitás mértékegysége?",
+    "answer": "Farad (F)",
+    "explain": "A kondenzátor tárolóképességét Faradban mérjük."
+  },
+  {
+    "id": 74,
+    "subjectId": "vill",
+    "question": "Mit mérünk Amperben?",
+    "answer": "Áramerősséget",
+    "explain": "Az áramerősség (I) mértékegysége az Amper."
+  },
+  {
+    "id": 75,
+    "subjectId": "vill",
+    "question": "Mit mérünk Voltban?",
+    "answer": "Feszültséget",
+    "explain": "A feszültség (U) mértékegysége a Volt."
+  },
+  {
+    "id": 76,
+    "subjectId": "vill",
+    "question": "Mi a kondenzátor jele?",
+    "answer": "Két párhuzamos vonal",
+    "explain": "Egy áramköri elem, amely energiát tárol elektromos mezőben."
+  },
+  {
+    "id": 77,
+    "subjectId": "prog2",
+    "question": "Mi a különbség a struct és a class között C++-ban?",
+    "answer": "Az alapértelmezett láthatóság",
+    "explain": "A struct publikus, a class pedig privát alapértelmezett láthatósággal rendelkezik."
+  },
+  {
+    "id": 78,
+    "subjectId": "prog2",
+    "question": "Mi a konstruktor?",
+    "answer": "Objektum inicializáló függvény",
+    "explain": "A konstruktor az objektum létrejöttekor hívódik meg."
+  },
+  {
+    "id": 79,
+    "subjectId": "prog2",
+    "question": "Mi a polimorfizmus?",
+    "answer": "Többalakúság",
+    "explain": "Különböző osztályok objektumai azonos interfészen keresztül érhetőek el."
+  },
+  {
+    "id": 80,
+    "subjectId": "prog2",
+    "question": "Mi a destruktor?",
+    "answer": "Objektum megszűnésekor hívódó függvény",
+    "explain": "A memóriakezelés felszabadítására szolgál."
+  },
+  {
+    "id": 81,
+    "subjectId": "prog2",
+    "question": "Mi az öröklődés?",
+    "answer": "Új osztály létrehozása egy meglévőből",
+    "explain": "Lehetővé teszi kódújrafelhasználást."
+  },
+  {
+    "id": 82,
+    "subjectId": "prog2",
+    "question": "Mi a virtuális függvény?",
+    "answer": "Felülírható függvény",
+    "explain": "A polimorfizmus alapja a C++ osztályokban."
+  },
+  {
+    "id": 83,
+    "subjectId": "prog2",
+    "question": "Mi a this pointer?",
+    "answer": "Saját objektumra mutató pointer",
+    "explain": "A saját osztálypéldány tagjait érhetjük el vele."
+  },
+  {
+    "id": 84,
+    "subjectId": "prog2",
+    "question": "Mi a láthatósági módosító?",
+    "answer": "public, private, protected",
+    "explain": "Meghatározza, ki érheti el a tagváltozókat."
+  },
+  {
+    "id": 85,
+    "subjectId": "adat",
+    "question": "Mi az SQL jelentése?",
+    "answer": "Structured Query Language",
+    "explain": "Relációs adatbázisok kezelésére szolgáló nyelv."
+  },
+  {
+    "id": 86,
+    "subjectId": "adat",
+    "question": "Mire való a SELECT parancs?",
+    "answer": "Adatok lekérdezésére",
+    "explain": "A SELECT utasítással válogathatunk ki rekordokat az adatbázisból."
+  },
+  {
+    "id": 87,
+    "subjectId": "adat",
+    "question": "Mi a Primary Key?",
+    "answer": "Elsődleges kulcs",
+    "explain": "Egyedi azonosító egy táblán belüli rekordhoz."
+  },
+  {
+    "id": 88,
+    "subjectId": "adat",
+    "question": "Mire való a WHERE kulcsszó?",
+    "answer": "Szűrésre",
+    "explain": "Rekordok szűrésére használjuk a lekérdezésekben."
+  },
+  {
+    "id": 89,
+    "subjectId": "adat",
+    "question": "Mi a JOIN szerepe?",
+    "answer": "Táblák összekapcsolása",
+    "explain": "Két vagy több tábla adatait kötjük össze közös mezők alapján."
+  },
+  {
+    "id": 90,
+    "subjectId": "adat",
+    "question": "Mire való az INSERT?",
+    "answer": "Adatok beszúrására",
+    "explain": "Új sorokat adhatunk a táblához."
+  },
+  {
+    "id": 91,
+    "subjectId": "adat",
+    "question": "Mire való a DELETE?",
+    "answer": "Adatok törlésére",
+    "explain": "Rekordokat távolíthatunk el a táblából."
+  },
+  {
+    "id": 92,
+    "subjectId": "adat",
+    "question": "Mi a GROUP BY?",
+    "answer": "Adatok csoportosítása",
+    "explain": "Egyesítő függvények használatához szükséges."
+  },
+  {
+    "id": 93,
+    "subjectId": "valsz",
+    "question": "Mi a valószínűség értéktartománya?",
+    "answer": "[0, 1]",
+    "explain": "Egy esemény bekövetkezésének valószínűsége 0 és 1 közötti szám."
+  },
+  {
+    "id": 94,
+    "subjectId": "valsz",
+    "question": "Mi a független esemény?",
+    "answer": "Ha egyik hatása nincs a másikra",
+    "explain": "A két esemény együttes valószínűsége a szorzatukkal egyenlő."
+  },
+  {
+    "id": 95,
+    "subjectId": "valsz",
+    "question": "Mennyi az eseménytér valószínűsége?",
+    "answer": "1",
+    "explain": "A biztosan bekövetkező esemény valószínűsége mindig 1."
+  },
+  {
+    "id": 96,
+    "subjectId": "valsz",
+    "question": "Mi a valószínűségi változó?",
+    "answer": "Numerikus értékeket felvevő változó",
+    "explain": "Véletlen kimenetelekhez rendelt számérték."
+  },
+  {
+    "id": 97,
+    "subjectId": "valsz",
+    "question": "Mi a várható érték?",
+    "answer": "Súlyozott átlag",
+    "explain": "A kimenetelek és valószínűségeik szorzatának összege."
+  },
+  {
+    "id": 98,
+    "subjectId": "valsz",
+    "question": "Mi a standard normális eloszlás várható értéke?",
+    "answer": "0",
+    "explain": "A haranggörbe középpontja 0."
+  },
+  {
+    "id": 99,
+    "subjectId": "valsz",
+    "question": "Mi a relatív gyakoriság?",
+    "answer": "Esemény bekövetkezésének aránya",
+    "explain": "Hányszor következett be az esemény az összes kísérletből."
+  },
+  {
+    "id": 100,
+    "subjectId": "valsz",
+    "question": "Mikor biztos egy esemény?",
+    "answer": "Ha valószínűsége 1",
+    "explain": "Az összes lehetséges kimenetelt tartalmazza."
+  },
+  {
+    "id": 101,
+    "subjectId": "ang2",
+    "question": "Mi a deadlock magyar jelentése?",
+    "answer": "Holtpont",
+    "explain": "Informatikában két folyamat egymásra várakozik, így megáll a rendszer."
+  },
+  {
+    "id": 102,
+    "subjectId": "ang2",
+    "question": "Hogyan mondjuk angolul, hogy szoftverfejlesztő?",
+    "answer": "Software Developer",
+    "explain": "A fejlesztőt developernek hívjuk."
+  },
+  {
+    "id": 103,
+    "subjectId": "ang2",
+    "question": "Mi az input ellentéte?",
+    "answer": "Output",
+    "explain": "A bemenetet inputnak, a kimenetet outputnak nevezzük."
+  },
+  {
+    "id": 104,
+    "subjectId": "ang2",
+    "question": "Mit jelent a bug?",
+    "answer": "Programhiba",
+    "explain": "Egy váratlan viselkedés a szoftverben."
+  },
+  {
+    "id": 105,
+    "subjectId": "ang2",
+    "question": "Mit jelent a deployment?",
+    "answer": "Kiadás/Telepítés",
+    "explain": "A szoftver élesítését jelenti."
+  },
+  {
+    "id": 106,
+    "subjectId": "ang2",
+    "question": "Mit jelent a database?",
+    "answer": "Adatbázis",
+    "explain": "Adatok strukturált tárolására szolgál."
+  },
+  {
+    "id": 107,
+    "subjectId": "ang2",
+    "question": "Mit jelent a variable?",
+    "answer": "Változó",
+    "explain": "Adatok tárolására szolgáló memóriahely."
+  },
+  {
+    "id": 108,
+    "subjectId": "ang2",
+    "question": "Mit jelent az interface?",
+    "answer": "Felület",
+    "explain": "A kapcsolódási pontok összessége."
+  },
+  {
+    "id": 109,
+    "subjectId": "web1",
+    "question": "Mire való a PHP?",
+    "answer": "Szerveroldali szkriptek írására",
+    "explain": "A PHP egy szerveroldali programozási nyelv webfejlesztéshez."
+  },
+  {
+    "id": 110,
+    "subjectId": "web1",
+    "question": "Mi a MySQL szerepe?",
+    "answer": "Adatbázis-kezelés",
+    "explain": "A MySQL egy népszerű relációs adatbázis-kezelő rendszer."
+  },
+  {
+    "id": 111,
+    "subjectId": "web1",
+    "question": "Mi a JavaScript feladata a böngészőben?",
+    "answer": "Dinamikus tartalom létrehozása",
+    "explain": "A JavaScript teszi interaktívvá a weboldalakat."
+  },
+  {
+    "id": 112,
+    "subjectId": "web1",
+    "question": "Mi a HTML?",
+    "answer": "HyperText Markup Language",
+    "explain": "A weboldalak szerkezetének leíró nyelve."
+  },
+  {
+    "id": 113,
+    "subjectId": "web1",
+    "question": "Mi a CSS?",
+    "answer": "Cascading Style Sheets",
+    "explain": "A weboldalak stílusának leírására szolgál."
+  },
+  {
+    "id": 114,
+    "subjectId": "web1",
+    "question": "Mire való a $_POST?",
+    "answer": "Form adatok küldésére",
+    "explain": "Biztonságosabb adatküldés PHP-ban."
+  },
+  {
+    "id": 115,
+    "subjectId": "web1",
+    "question": "Mire való a $_GET?",
+    "answer": "URL paraméterek olvasására",
+    "explain": "Adatok átvitele URL-en keresztül."
+  },
+  {
+    "id": 116,
+    "subjectId": "web1",
+    "question": "Mi a DOM?",
+    "answer": "Document Object Model",
+    "explain": "A HTML dokumentum fás struktúrája."
+  },
+  {
+    "id": 117,
+    "subjectId": "irtech",
+    "question": "Mi az automatika célja?",
+    "answer": "Folyamatok emberi beavatkozás nélküli irányítása",
+    "explain": "Visszacsatolt rendszerekkel elérni a kívánt kimeneti értéket."
+  },
+  {
+    "id": 118,
+    "subjectId": "irtech",
+    "question": "Mi a PID szabályozó?",
+    "answer": "Arányos-integráló-differenciáló",
+    "explain": "Egy gyakran használt szabályozási algoritmus."
+  },
+  {
+    "id": 119,
+    "subjectId": "irtech",
+    "question": "Mi az alapjel?",
+    "answer": "A kívánt érték",
+    "explain": "Az a célkitűzés, amelyet el kell érnie."
+  },
+  {
+    "id": 120,
+    "subjectId": "irtech",
+    "question": "Mi a visszacsatolás?",
+    "answer": "Kimenő jel visszavezetése a bemenetre",
+    "explain": "A szabályozás lényege."
+  },
+  {
+    "id": 121,
+    "subjectId": "irtech",
+    "question": "Mi a stabilitás?",
+    "answer": "Rendszer egyensúlyban maradása",
+    "explain": "A szabályozó feladata a stabilitás fenntartása."
+  },
+  {
+    "id": 122,
+    "subjectId": "irtech",
+    "question": "Mi az integráló tag?",
+    "answer": "Hibajelet összegez",
+    "explain": "Kiszűri a tartós szabályozási eltérést."
+  },
+  {
+    "id": 123,
+    "subjectId": "irtech",
+    "question": "Mi a differenciáló tag?",
+    "answer": "Változási sebességre reagál",
+    "explain": "Gyorsítja a folyamatot."
+  },
+  {
+    "id": 124,
+    "subjectId": "irtech",
+    "question": "Mi a túllendülés?",
+    "answer": "Beállított értéket túllépi",
+    "explain": "A rendszer válaszának jellemzője."
+  },
+  {
+    "id": 125,
+    "subjectId": "infbizt",
+    "question": "Mi az adathalászat?",
+    "answer": "Személyes adatok csalással való megszerzése",
+    "explain": "Hamis e-mailekkel kérik el a felhasználók adatait."
+  },
+  {
+    "id": 126,
+    "subjectId": "infbizt",
+    "question": "Mi a titkosítás?",
+    "answer": "Adatok olvashatatlanná tétele kulccsal",
+    "explain": "Az adatokat algoritmusok segítségével titkosítjuk."
+  },
+  {
+    "id": 127,
+    "subjectId": "infbizt",
+    "question": "Mi a kétfaktoros hitelesítés?",
+    "answer": "Két különböző típusú azonosítás",
+    "explain": "Pl. jelszó + SMS kód."
+  },
+  {
+    "id": 128,
+    "subjectId": "infbizt",
+    "question": "Mi a vírus?",
+    "answer": "Kártékony program",
+    "explain": "Más fájlokba épülve terjed."
+  },
+  {
+    "id": 129,
+    "subjectId": "infbizt",
+    "question": "Mi a tűzfal?",
+    "answer": "Hálózati forgalomszűrő",
+    "explain": "Védi a rendszert a külső támadásoktól."
+  },
+  {
+    "id": 130,
+    "subjectId": "infbizt",
+    "question": "Mi a jelszó biztonsági szabálya?",
+    "answer": "Hosszú és bonyolult",
+    "explain": "Tartalmazzon betűket, számokat és speciális karaktereket."
+  },
+  {
+    "id": 131,
+    "subjectId": "infbizt",
+    "question": "Mi a kétfaktoros (2FA) lényege?",
+    "answer": "Kétlépcsős védelem",
+    "explain": "Ne csak a jelszó legyen a védelem."
+  },
+  {
+    "id": 132,
+    "subjectId": "infbizt",
+    "question": "Mi a GDPR?",
+    "answer": "Adatvédelmi rendelet",
+    "explain": "Az EU személyes adatok védelméről szóló szabályozása."
+  }
+]
