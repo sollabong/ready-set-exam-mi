@@ -18,4 +18,18 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const sentToken = error.config?.headers?.Authorization;
+    if (error.response?.status === 401 && sentToken) {
+      localStorage.removeItem('user');
+      localStorage.removeItem('token');
+      alert('Lejárt a bejelentkezésed, kérlek lépj be újra!');
+      window.location.href = '/';
+    }
+    return Promise.reject(error);
+  }
+);
+
 export default api;

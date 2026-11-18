@@ -106,7 +106,7 @@ router.put('/password', requireAuth, (req, res) => {
   }
 
   if (!bcrypt.compareSync(oldPassword, user.password_hash)) {
-    return res.status(401).json({ error: 'A régi jelszó helytelen!' });
+    return res.status(400).json({ error: 'A régi jelszó helytelen!' });
   }
 
   const newHash = bcrypt.hashSync(newPassword, 10);

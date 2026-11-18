@@ -25,7 +25,13 @@ function App() {
   const [semesters, setSemesters] = useState([]);
   const [user, setUser] = useState(() => {
     const savedUser = localStorage.getItem('user');
-    return savedUser ? JSON.parse(savedUser) : null;
+    const token = localStorage.getItem('token');
+    if (!savedUser || !token) {
+      localStorage.removeItem('user');
+      localStorage.removeItem('token');
+      return null;
+    }
+    return JSON.parse(savedUser);
   });
 
   useEffect(() => {
