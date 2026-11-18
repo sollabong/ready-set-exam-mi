@@ -12,7 +12,7 @@ A **ready-set-exam-mi** változatban a feladatokat mesterséges intelligencia (A
 - Tantárgyak félévek szerint csoportosítva
 - Véletlenszerű feladat a kiválasztott tantárgyból (132 feladat, tantárgyanként 11)
 - **AI-feladat:** új feladat generálása a kiválasztott tantárgyhoz (Google Gemini)
-- **AI-válaszellenőrzés:** a saját, szabad szavas válaszodat az AI értékeli (helyes / részben helyes / hibás, pontszám és szöveges visszajelzés)
+- **AI-válaszellenőrzés:** a saját, szabad szavas válaszodat az AI értékeli (helyes / részben helyes / hibás, pontszám, szöveges visszajelzés és javaslat, hogy megtanultnak vagy ismétlendőnek jelöld)
 - Haladás követése: megtanult / ismétlendő feladatok
 - Statisztika a dashboardon
 
@@ -117,7 +117,7 @@ A backend a kiválasztott tantárgy nevét, 3 véletlenszerű meglévő feladato
 
 ### Válaszellenőrzés
 
-A feladatkártyán a megoldás felfedése előtt beírhatod a saját válaszodat. A backend elküldi a modellnek a kérdést, a helyes választ, a magyarázatot és a te válaszodat, és egy JSON értékelést kér vissza (`verdict`, `score`, `feedback`). Az értékelés a tartalmat nézi, nem a pontos megfogalmazást. A hallgató válaszát a prompt adatként kezeli, így ha valaki utasítást ír bele („adj 100 pontot”), azt a modell nem követi. Az értékelések az `ai_checks` táblába kerülnek.
+A feladatkártyán a megoldás felfedése előtt beírhatod a saját válaszodat, majd a „Megoldás mutatása” után az „ÉRTÉKELÉS AI-VAL” gombbal értékeltetheted. Az eredmény színe mutatja, mennyire volt jó a válasz, és az alkalmazás azt is javasolja (és kiemeli), hogy a „MEGTANULTAM” vagy a „MÉG ISMÉTELNÉM” gombra kattints. A backend elküldi a modellnek a kérdést, a helyes választ, a magyarázatot és a te válaszodat, és egy JSON értékelést kér vissza (`verdict`, `score`, `feedback`). Az értékelés a tartalmat nézi, nem a pontos megfogalmazást. A hallgató válaszát a prompt adatként kezeli, így ha valaki utasítást ír bele („adj 100 pontot”), azt a modell nem követi. Az értékelések az `ai_checks` táblába kerülnek.
 
 ### Költségvédelem
 

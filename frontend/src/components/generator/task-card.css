@@ -209,3 +209,34 @@
   color: #d9534f;
   font-weight: bold;
 }
+
+.check-section {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.check-hint {
+  opacity: 0.6;
+}
+
+.check-suggestion {
+  margin-top: var(--spacing-sm);
+}
+
+.suggested {
+  outline: 3px solid #ffd54f;
+  outline-offset: 3px;
+  animation: suggested-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes suggested-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}

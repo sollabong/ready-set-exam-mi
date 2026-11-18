@@ -38,6 +38,11 @@ const TaskCard = ({
     }
   };
 
+  let suggestion = null;
+  if (check) {
+    suggestion = check.verdict === 'correct' ? 'learned' : 'repeat';
+  }
+
   return (
     <div className="task-card">
       <div className="task-badges">
@@ -55,32 +60,13 @@ const TaskCard = ({
       <div className="answer-form">
         <textarea
           className="answer-input"
-          placeholder="Írd ide a saját válaszodat..."
+          placeholder="Írd ide a saját válaszodat, mielőtt megnézed a megoldást..."
           value={answer}
           onChange={(e) => setAnswer(e.target.value)}
           maxLength={1000}
           rows={3}
         />
-        <button
-          className="btn-check"
-          onClick={handleCheck}
-          disabled={checking || !answer.trim()}
-        >
-          {checking ? '⏳ Az AI értékel...' : '🤖 AI ELLENŐRZÉS'}
-        </button>
       </div>
-
-      {checkError && <p className="check-error">{checkError}</p>}
-
-      {check && (
-        <div className={`check-result ${check.verdict}`}>
-          <h4>
-            {verdictLabels[check.verdict]} ({check.score}%)
-          </h4>
-          <p>{check.feedback}</p>
-          <small>Ma még {check.remaining} AI-ellenőrzést kérhetsz</small>
-        </div>
-      )}
 
       {!showSolution ? (
         <button className="reveal-btn" onClick={() => setShowSolution(true)}>
@@ -100,15 +86,49 @@ const TaskCard = ({
             </div>
           </div>
 
+          <div className="check-section">
+            <button
+              className="btn-check"
+              onClick={handleCheck}
+              disabled={checking || !answer.trim()}
+            >
+              {checking ? '⏳ Az AI értékel...' : '🤖 ÉRTÉKELÉS AI-VAL'}
+            </button>
+            {!answer.trim() && (
+              <small className="check-hint">
+                Az értékeléshez írd be fent a saját válaszodat.
+              </small>
+            )}
+          </div>
+
+          {checkError && <p className="check-error">{checkError}</p>}
+
+          {check && (
+            <div className={`check-result ${check.verdict}`}>
+              <h4>
+                {verdictLabels[check.verdict]} ({check.score}%)
+              </h4>
+              <p>{check.feedback}</p>
+              <p className="check-suggestion">
+                💡 Javaslat: kattints a{' '}
+                <strong>
+                  {suggestion === 'learned' ? 'MEGTANULTAM' : 'MÉG ISMÉTELNÉM'}
+                </strong>{' '}
+                gombra!
+              </p>
+              <small>Ma még {check.remaining} AI-értékelést kérhetsz</small>
+            </div>
+          )}
+
           <div className="action-buttons">
             <button
-              className="btn-review"
+              className={`btn-review ${suggestion === 'repeat' ? 'suggested' : ''}`}
               onClick={() => onStatusChange('repeat')}
             >
               MÉG ISMÉTELNÉM
             </button>
             <button
-              className="btn-learned"
+              className={`btn-learned ${suggestion === 'learned' ? 'suggested' : ''}`}
               onClick={() => onStatusChange('learned')}
             >
               MEGTANULTAM
