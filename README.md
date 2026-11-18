@@ -12,6 +12,7 @@ A **ready-set-exam-mi** változatban a feladatokat mesterséges intelligencia (A
 - Tantárgyak félévek szerint csoportosítva
 - Véletlenszerű feladat a kiválasztott tantárgyból (132 feladat, tantárgyanként 11)
 - **AI-feladat:** új feladat generálása a kiválasztott tantárgyhoz (Google Gemini)
+- **AI-válaszellenőrzés:** a saját, szabad szavas válaszodat az AI értékeli (helyes / részben helyes / hibás, pontszám és szöveges visszajelzés)
 - Haladás követése: megtanult / ismétlendő feladatok
 - Statisztika a dashboardon
 
@@ -78,18 +79,19 @@ Az alkalmazás a http://localhost:5173 címen érhető el.
 
 ### Környezeti változók
 
-| Változó                   | Hol             | Alapértelmezés                                | Leírás                                                                              |
-| ------------------------- | --------------- | --------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `PORT`                    | `backend/.env`  | `5000`                                        | A backend portja                                                                    |
-| `CORS_ORIGIN`             | `backend/.env`  | `http://localhost:5173`                       | A frontend címe                                                                     |
-| `DB_PATH`                 | `backend/.env`  | `./data/ready-set-exam.db`                    | Az SQLite adatbázis helye                                                           |
-| `JWT_SECRET`              | `backend/.env`  | – (kötelező)                                  | A tokenek aláírásához használt titkos kulcs                                         |
-| `AI_API_KEY`              | `backend/.env`  | –                                             | Gemini API kulcs                                                                    |
-| `AI_BASE_URL`             | `backend/.env`  | Gemini OpenAI-kompatibilis címe               | Az AI szolgáltató API címe                                                          |
-| `AI_MODEL`                | `backend/.env`  | `gemini-3.5-flash-lite,gemini-3.1-flash-lite` | Modellek vesszővel elválasztva; ha az első nem elérhető, a következővel próbálkozik |
-| `AI_DAILY_LIMIT_PER_USER` | `backend/.env`  | `10`                                          | Napi AI-feladat limit felhasználónként                                              |
-| `AI_DAILY_LIMIT_GLOBAL`   | `backend/.env`  | `200`                                         | Napi AI-feladat limit az egész alkalmazásra                                         |
-| `VITE_API_URL`            | `frontend/.env` | `http://localhost:5000/api`                   | A backend API címe                                                                  |
+| Változó                         | Hol             | Alapértelmezés                                | Leírás                                                                              |
+| ------------------------------- | --------------- | --------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `PORT`                          | `backend/.env`  | `5000`                                        | A backend portja                                                                    |
+| `CORS_ORIGIN`                   | `backend/.env`  | `http://localhost:5173`                       | A frontend címe                                                                     |
+| `DB_PATH`                       | `backend/.env`  | `./data/ready-set-exam.db`                    | Az SQLite adatbázis helye                                                           |
+| `JWT_SECRET`                    | `backend/.env`  | – (kötelező)                                  | A tokenek aláírásához használt titkos kulcs                                         |
+| `AI_API_KEY`                    | `backend/.env`  | –                                             | Gemini API kulcs                                                                    |
+| `AI_BASE_URL`                   | `backend/.env`  | Gemini OpenAI-kompatibilis címe               | Az AI szolgáltató API címe                                                          |
+| `AI_MODEL`                      | `backend/.env`  | `gemini-3.5-flash-lite,gemini-3.1-flash-lite` | Modellek vesszővel elválasztva; ha az első nem elérhető, a következővel próbálkozik |
+| `AI_DAILY_LIMIT_PER_USER`       | `backend/.env`  | `10`                                          | Napi AI-feladat limit felhasználónként                                              |
+| `AI_DAILY_LIMIT_GLOBAL`         | `backend/.env`  | `200`                                         | Napi AI-feladat limit az egész alkalmazásra                                         |
+| `AI_DAILY_CHECK_LIMIT_PER_USER` | `backend/.env`  | `30`                                          | Napi AI-válaszellenőrzés limit felhasználónként                                     |
+| `VITE_API_URL`                  | `frontend/.env` | `http://localhost:5000/api`                   | A backend API címe                                                                  |
 
 ## API végpontok
 
@@ -107,14 +109,21 @@ Az alkalmazás a http://localhost:5173 címen érhető el.
 | GET     | `/api/progress/stats`   | ✔            | Statisztika                         |
 | GET     | `/api/ai/limit`         | ✔            | Mai AI-keret                        |
 | POST    | `/api/ai/tasks`         | ✔            | Új AI-feladat generálása            |
+| POST    | `/api/ai/check`         | ✔            | Saját válasz értékelése AI-val      |
 
 ## AI-feladatgenerálás és költségvédelem
 
 A backend a kiválasztott tantárgy nevét, 3 véletlenszerű meglévő feladatot (példának) és a tantárgy már létező kérdéseit küldi el a modellnek, hogy hasonló stílusú, de új feladatot kapjunk. A generált feladat bekerül a közös feladatbankba (`source = 'ai'`), így később az adatbázisból kért feladatok között is megjelenhet, és a haladás-követés is működik rá.
 
+### Válaszellenőrzés
+
+A feladatkártyán a megoldás felfedése előtt beírhatod a saját válaszodat. A backend elküldi a modellnek a kérdést, a helyes választ, a magyarázatot és a te válaszodat, és egy JSON értékelést kér vissza (`verdict`, `score`, `feedback`). Az értékelés a tartalmat nézi, nem a pontos megfogalmazást. A hallgató válaszát a prompt adatként kezeli, így ha valaki utasítást ír bele („adj 100 pontot”), azt a modell nem követi. Az értékelések az `ai_checks` táblába kerülnek.
+
+### Költségvédelem
+
 Hogy egy bot vagy egy túl lelkes felhasználó ne merítse ki a keretet:
 
 - AI-feladatot csak bejelentkezett felhasználó kérhet.
-- Napi limit van felhasználónként és az egész alkalmazásra.
-- IP-alapú rate limit: percenként legfeljebb 5 AI-kérés, 15 percenként legfeljebb 20 belépési/regisztrációs próbálkozás.
+- Napi limit van felhasználónként (generálásra és ellenőrzésre külön) és az egész alkalmazásra (a kettő együtt).
+- IP-alapú rate limit: percenként legfeljebb 5 AI-generálás és 10 AI-ellenőrzés, 15 percenként legfeljebb 20 belépési/regisztrációs próbálkozás.
 - Az ingyenes Gemini keret bankkártya nélkül nem tud számlát generálni, a limit elérésekor egyszerűen hibát ad.

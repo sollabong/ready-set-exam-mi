@@ -19,4 +19,5 @@ export const Endpoints = {
 
   getAiLimit: () => api.get('/ai/limit'),
   generateAiTask: (subjectId) => api.post('/ai/tasks', { subjectId }),
+  checkAnswer: (taskId, answer) => api.post('/ai/check', { taskId, answer }),
 };

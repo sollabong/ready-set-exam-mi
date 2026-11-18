@@ -1,5 +1,12 @@
 import { useState } from 'react';
 import './task-card.css';
+import { Endpoints } from '../../api/endpoints';
+
+const verdictLabels = {
+  correct: '✅ Helyes!',
+  partial: '🟡 Részben helyes',
+  wrong: '❌ Nem egészen',
+};
 
 const TaskCard = ({
   task,
@@ -11,6 +18,25 @@ const TaskCard = ({
   aiDisabled,
 }) => {
   const [showSolution, setShowSolution] = useState(false);
+  const [answer, setAnswer] = useState('');
+  const [checking, setChecking] = useState(false);
+  const [check, setCheck] = useState(null);
+  const [checkError, setCheckError] = useState('');
+
+  const handleCheck = async () => {
+    setChecking(true);
+    setCheckError('');
+    try {
+      const res = await Endpoints.checkAnswer(task.id, answer);
+      setCheck(res.data);
+    } catch (err) {
+      setCheckError(
+        err.response?.data?.error || 'Nem sikerült ellenőrizni a válaszodat.'
+      );
+    } finally {
+      setChecking(false);
+    }
+  };
 
   return (
     <div className="task-card">
@@ -25,6 +51,36 @@ const TaskCard = ({
         )}
       </div>
       <h2 className="task-question">{task.question}</h2>
+
+      <div className="answer-form">
+        <textarea
+          className="answer-input"
+          placeholder="Írd ide a saját válaszodat..."
+          value={answer}
+          onChange={(e) => setAnswer(e.target.value)}
+          maxLength={1000}
+          rows={3}
+        />
+        <button
+          className="btn-check"
+          onClick={handleCheck}
+          disabled={checking || !answer.trim()}
+        >
+          {checking ? '⏳ Az AI értékel...' : '🤖 AI ELLENŐRZÉS'}
+        </button>
+      </div>
+
+      {checkError && <p className="check-error">{checkError}</p>}
+
+      {check && (
+        <div className={`check-result ${check.verdict}`}>
+          <h4>
+            {verdictLabels[check.verdict]} ({check.score}%)
+          </h4>
+          <p>{check.feedback}</p>
+          <small>Ma még {check.remaining} AI-ellenőrzést kérhetsz</small>
+        </div>
+      )}
 
       {!showSolution ? (
         <button className="reveal-btn" onClick={() => setShowSolution(true)}>
