@@ -61,21 +61,21 @@ router.post('/tasks', aiLimiter, async (req, res) => {
   if (!process.env.AI_API_KEY) {
     return res
       .status(503)
-      .json({ error: 'Az MI-s generálás nincs beállítva a szerveren.' });
+      .json({ error: 'Az AI-s generálás nincs beállítva a szerveren.' });
   }
 
   const usage = getUsage(req.user.id);
 
   if (usage.remaining === 0) {
     return res.status(429).json({
-      error: `Elérted a napi ${usage.limit} MI-feladatos limitet. Holnap újra próbálhatod!`,
+      error: `Elérted a napi ${usage.limit} AI-feladatos limitet. Holnap újra próbálhatod!`,
     });
   }
 
   if (usage.globalFull) {
     return res.status(429).json({
       error:
-        'Ma már elfogyott az alkalmazás MI-kerete. Kérj feladatot az adatbázisból!',
+        'Ma már elfogyott az alkalmazás AI-kerete. Kérj feladatot az adatbázisból!',
     });
   }
 
@@ -96,7 +96,7 @@ router.post('/tasks', aiLimiter, async (req, res) => {
   } catch (err) {
     return res.status(503).json({
       error:
-        'Az MI most nem érhető el. Próbáld újra később, vagy kérj feladatot az adatbázisból!',
+        'Az AI most nem érhető el. Próbáld újra később, vagy kérj feladatot az adatbázisból!',
     });
   }
 

@@ -44,7 +44,7 @@ const GeneratorView = ({ subject, user }) => {
       setAiRemaining(res.data.remaining);
     } catch (err) {
       setAiError(
-        err.response?.data?.error || 'Nem sikerült feladatot kérni az MI-től.'
+        err.response?.data?.error || 'Nem sikerült feladatot kérni az AI-tól.'
       );
     } finally {
       setAiLoading(false);
@@ -67,12 +67,12 @@ const GeneratorView = ({ subject, user }) => {
               onClick={handleAiGenerate}
               disabled={aiDisabled}
             >
-              {aiLoading ? '⏳ Az MI gondolkodik...' : '✨ MI FELADAT'}
+              {aiLoading ? '⏳ Az AI gondolkodik...' : '✨ AI FELADAT'}
             </button>
           </div>
           {aiRemaining !== null && (
             <p className="ai-limit">
-              Ma még {aiRemaining} MI-feladatot kérhetsz
+              Ma még {aiRemaining} AI-feladatot kérhetsz
             </p>
           )}
           {aiError && <p className="ai-error">{aiError}</p>}
@@ -93,7 +93,7 @@ const GeneratorView = ({ subject, user }) => {
           />
           {aiRemaining !== null && (
             <p className="ai-limit">
-              Ma még {aiRemaining} MI-feladatot kérhetsz
+              Ma még {aiRemaining} AI-feladatot kérhetsz
             </p>
           )}
         </div>

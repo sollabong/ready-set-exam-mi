@@ -14,7 +14,7 @@ async function askModel(model, messages) {
   });
 
   if (!response.ok) {
-    throw new Error(`Az MI hibát adott vissza (${model}): ${response.status}`);
+    throw new Error(`Az AI hibát adott vissza (${model}): ${response.status}`);
   }
 
   const data = await response.json();
@@ -28,7 +28,7 @@ function parseTask(content) {
 
   for (const field of ['question', 'answer', 'explain']) {
     if (typeof task[field] !== 'string' || task[field].trim() === '') {
-      throw new Error(`Hiányzó mező az MI válaszában: ${field}`);
+      throw new Error(`Hiányzó mező az AI válaszában: ${field}`);
     }
   }
 

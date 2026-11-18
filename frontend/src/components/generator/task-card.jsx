@@ -16,7 +16,7 @@ const TaskCard = ({
     <div className="task-card">
       <div className="task-badges">
         {task.source === 'ai' && (
-          <div className="ai-badge">✨ MI által generált</div>
+          <div className="ai-badge">✨ AI által generált</div>
         )}
         {status && (
           <div className={`status-badge ${status}`}>
@@ -61,7 +61,7 @@ const TaskCard = ({
               KÖVETKEZŐ FELADAT
             </button>
             <button className="btn-ai" onClick={onAiNext} disabled={aiDisabled}>
-              {aiLoading ? '⏳ Az MI gondolkodik...' : '✨ ÚJ MI FELADAT'}
+              {aiLoading ? '⏳ Az AI gondolkodik...' : '✨ ÚJ AI FELADAT'}
             </button>
           </div>
         </div>
