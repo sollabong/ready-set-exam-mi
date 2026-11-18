@@ -20,4 +20,7 @@ export const Endpoints = {
   getAiLimit: () => api.get('/ai/limit'),
   generateAiTask: (subjectId) => api.post('/ai/tasks', { subjectId }),
   checkAnswer: (taskId, answer) => api.post('/ai/check', { taskId, answer }),
+
+  getAgentLimit: () => api.get('/ai/agent/limit'),
+  sendAgentMessage: (messages) => api.post('/ai/agent', { messages }),
 };

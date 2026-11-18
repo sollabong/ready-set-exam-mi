@@ -13,6 +13,7 @@ A **ready-set-exam-mi** változatban a feladatokat mesterséges intelligencia (A
 - Véletlenszerű feladat a kiválasztott tantárgyból (132 feladat, tantárgyanként 11)
 - **AI-feladat:** új feladat generálása a kiválasztott tantárgyhoz (Google Gemini)
 - **AI-válaszellenőrzés:** a saját, szabad szavas válaszodat az AI értékeli (helyes / részben helyes / hibás, pontszám, szöveges visszajelzés és javaslat, hogy megtanultnak vagy ismétlendőnek jelöld)
+- **AI tanulótárs (agent):** chat, ahol egy AI agent eszközök (tool calling) segítségével lekéri a statisztikádat, kikérdez, keres a feladatbankban, új feladatot generál és megjelöli a feladataidat
 - Haladás követése: megtanult / ismétlendő feladatok
 - Statisztika a dashboardon
 
@@ -91,6 +92,7 @@ Az alkalmazás a http://localhost:5173 címen érhető el.
 | `AI_DAILY_LIMIT_PER_USER`       | `backend/.env`  | `10`                                          | Napi AI-feladat limit felhasználónként                                              |
 | `AI_DAILY_LIMIT_GLOBAL`         | `backend/.env`  | `200`                                         | Napi AI-feladat limit az egész alkalmazásra                                         |
 | `AI_DAILY_CHECK_LIMIT_PER_USER` | `backend/.env`  | `30`                                          | Napi AI-válaszellenőrzés limit felhasználónként                                     |
+| `AI_DAILY_AGENT_LIMIT_PER_USER` | `backend/.env`  | `20`                                          | Napi AI tanulótárs üzenet limit felhasználónként                                    |
 | `VITE_API_URL`                  | `frontend/.env` | `http://localhost:5000/api`                   | A backend API címe                                                                  |
 
 ## API végpontok
@@ -110,6 +112,8 @@ Az alkalmazás a http://localhost:5173 címen érhető el.
 | GET     | `/api/ai/limit`         | ✔            | Mai AI-keret                        |
 | POST    | `/api/ai/tasks`         | ✔            | Új AI-feladat generálása            |
 | POST    | `/api/ai/check`         | ✔            | Saját válasz értékelése AI-val      |
+| GET     | `/api/ai/agent/limit`   | ✔            | Mai AI tanulótárs keret             |
+| POST    | `/api/ai/agent`         | ✔            | Üzenet az AI tanulótársnak (agent)  |
 
 ## AI-feladatgenerálás és költségvédelem
 
@@ -119,11 +123,36 @@ A backend a kiválasztott tantárgy nevét, 3 véletlenszerű meglévő feladato
 
 A feladatkártyán a megoldás felfedése előtt beírhatod a saját válaszodat, majd a „Megoldás mutatása” után az „ÉRTÉKELÉS AI-VAL” gombbal értékeltetheted. Az eredmény színe mutatja, mennyire volt jó a válasz, és az alkalmazás azt is javasolja (és kiemeli), hogy a „MEGTANULTAM” vagy a „MÉG ISMÉTELNÉM” gombra kattints. A backend elküldi a modellnek a kérdést, a helyes választ, a magyarázatot és a te válaszodat, és egy JSON értékelést kér vissza (`verdict`, `score`, `feedback`). Az értékelés a tartalmat nézi, nem a pontos megfogalmazást. A hallgató válaszát a prompt adatként kezeli, így ha valaki utasítást ír bele („adj 100 pontot”), azt a modell nem követi. Az értékelések az `ai_checks` táblába kerülnek.
 
+### AI tanulótárs (agent)
+
+A jobb alsó sarokban lévő „🤖 AI tanulótárs” gombbal nyílik egy chat. Ez nem egyszerű szöveggenerálás: a modell **eszközöket (tool calling / function calling)** kap, és maga dönti el, melyiket hívja meg, hogy válaszolni tudjon.
+
+Az agent loop (`backend/src/services/agent.js`) így működik:
+
+1. A backend elküldi a modellnek a beszélgetést és az eszközök leírását.
+2. Ha a modell eszközt akar hívni, a backend lefuttatja (az adatbázison, mindig a bejelentkezett felhasználó nevében), és az eredményt visszaküldi a modellnek.
+3. Ez ismétlődik, amíg a modell kész választ nem ad (legfeljebb 6 lépés).
+
+Eszközök:
+
+| Eszköz             | Mit csinál                                                    |
+| ------------------ | ------------------------------------------------------------- |
+| `list_subjects`    | Tantárgyak listája                                            |
+| `get_my_stats`     | Statisztika összesítve és tantárgyanként                      |
+| `get_repeat_tasks` | Ismétlendőnek jelölt feladatok                                |
+| `search_tasks`     | Kulcsszavas keresés a feladatbankban                          |
+| `get_random_task`  | Véletlen feladat (opcionálisan csak a még nem megtanultakból) |
+| `get_task`         | Egy feladat lekérése azonosító alapján                        |
+| `generate_task`    | Új AI-feladat generálása (a napi generálási limitbe számít)   |
+| `mark_task`        | Feladat megjelölése megtanultként / ismétlendőként            |
+
+A felületen látszik, hogy az agent melyik eszközt hívta meg egy-egy válasz előtt.
+
 ### Költségvédelem
 
 Hogy egy bot vagy egy túl lelkes felhasználó ne merítse ki a keretet:
 
 - AI-feladatot csak bejelentkezett felhasználó kérhet.
-- Napi limit van felhasználónként (generálásra és ellenőrzésre külön) és az egész alkalmazásra (a kettő együtt).
-- IP-alapú rate limit: percenként legfeljebb 5 AI-generálás és 10 AI-ellenőrzés, 15 percenként legfeljebb 20 belépési/regisztrációs próbálkozás.
+- Napi limit van felhasználónként (generálásra, ellenőrzésre és a tanulótárs üzeneteire külön) és az egész alkalmazásra (ezek együtt).
+- IP-alapú rate limit: percenként legfeljebb 5 AI-generálás, 10 AI-ellenőrzés és 10 tanulótárs-üzenet, 15 percenként legfeljebb 20 belépési/regisztrációs próbálkozás.
 - Az ingyenes Gemini keret bankkártya nélkül nem tud számlát generálni, a limit elérésekor egyszerűen hibát ad.

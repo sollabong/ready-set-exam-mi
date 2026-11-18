@@ -2,7 +2,17 @@ import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import db from '../db/index.js';
 import { requireAuth } from '../middleware/auth.js';
-import { generateTask, checkAnswer } from '../services/ai.js';
+import { checkAnswer } from '../services/ai.js';
+import { runAgent } from '../services/agent.js';
+import {
+  getGenerationUsage,
+  getCheckUsage,
+  getAgentUsage,
+} from '../services/limits.js';
+import {
+  generateAndSaveTask,
+  TaskGeneratorError,
+} from '../services/task-generator.js';
 
 const router = Router();
 
@@ -18,61 +28,16 @@ const checkLimiter = rateLimit({
   message: { error: 'Túl sok kérés, várj egy percet!' },
 });
 
+const agentLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 10,
+  message: { error: 'Túl sok üzenet, várj egy percet!' },
+});
+
 router.use(requireAuth);
 
-function getUsage(userId) {
-  const userLimit = Number(process.env.AI_DAILY_LIMIT_PER_USER ?? 10);
-  const globalLimit = Number(process.env.AI_DAILY_LIMIT_GLOBAL ?? 200);
-
-  const userUsed = db
-    .prepare(
-      "SELECT COUNT(*) AS count FROM ai_generations WHERE user_id = ? AND date(created_at) = date('now')"
-    )
-    .get(userId).count;
-
-  return {
-    used: userUsed,
-    limit: userLimit,
-    remaining: Math.max(0, userLimit - userUsed),
-    globalFull: getGlobalUsed() >= globalLimit,
-  };
-}
-
-function getGlobalUsed() {
-  const generations = db
-    .prepare(
-      "SELECT COUNT(*) AS count FROM ai_generations WHERE date(created_at) = date('now')"
-    )
-    .get().count;
-
-  const checks = db
-    .prepare(
-      "SELECT COUNT(*) AS count FROM ai_checks WHERE date(created_at) = date('now')"
-    )
-    .get().count;
-
-  return generations + checks;
-}
-
-function getCheckUsage(userId) {
-  const userLimit = Number(process.env.AI_DAILY_CHECK_LIMIT_PER_USER ?? 30);
-  const globalLimit = Number(process.env.AI_DAILY_LIMIT_GLOBAL ?? 200);
-
-  const userUsed = db
-    .prepare(
-      "SELECT COUNT(*) AS count FROM ai_checks WHERE user_id = ? AND date(created_at) = date('now')"
-    )
-    .get(userId).count;
-
-  return {
-    limit: userLimit,
-    remaining: Math.max(0, userLimit - userUsed),
-    globalFull: getGlobalUsed() >= globalLimit,
-  };
-}
-
 router.get('/limit', (req, res) => {
-  const usage = getUsage(req.user.id);
+  const usage = getGenerationUsage(req.user.id);
   res.json({
     used: usage.used,
     limit: usage.limit,
@@ -81,73 +46,15 @@ router.get('/limit', (req, res) => {
 });
 
 router.post('/tasks', aiLimiter, async (req, res) => {
-  const subjectId = req.body.subjectId;
-
-  const subject = db
-    .prepare('SELECT id, name FROM subjects WHERE id = ?')
-    .get(subjectId);
-
-  if (!subject) {
-    return res.status(404).json({ error: 'Nincs ilyen tantárgy!' });
-  }
-
-  if (!process.env.AI_API_KEY) {
-    return res
-      .status(503)
-      .json({ error: 'Az AI-s generálás nincs beállítva a szerveren.' });
-  }
-
-  const usage = getUsage(req.user.id);
-
-  if (usage.remaining === 0) {
-    return res.status(429).json({
-      error: `Elérted a napi ${usage.limit} AI-feladatos limitet. Holnap újra próbálhatod!`,
-    });
-  }
-
-  if (usage.globalFull) {
-    return res.status(429).json({
-      error:
-        'Ma már elfogyott az alkalmazás AI-kerete. Kérj feladatot az adatbázisból!',
-    });
-  }
-
-  const examples = db
-    .prepare(
-      'SELECT question, answer, explain FROM tasks WHERE subject_id = ? ORDER BY RANDOM() LIMIT 3'
-    )
-    .all(subject.id);
-
-  const existingQuestions = db
-    .prepare('SELECT question FROM tasks WHERE subject_id = ? LIMIT 100')
-    .all(subject.id)
-    .map((row) => row.question);
-
-  let newTask;
   try {
-    newTask = await generateTask(subject.name, examples, existingQuestions);
+    const result = await generateAndSaveTask(req.user.id, req.body.subjectId);
+    res.status(201).json(result);
   } catch (err) {
-    return res.status(503).json({
-      error:
-        'Az AI most nem érhető el. Próbáld újra később, vagy kérj feladatot az adatbázisból!',
-    });
+    if (err instanceof TaskGeneratorError) {
+      return res.status(err.status).json({ error: err.message });
+    }
+    throw err;
   }
-
-  const result = db
-    .prepare(
-      "INSERT INTO tasks (subject_id, question, answer, explain, source) VALUES (?, ?, ?, ?, 'ai')"
-    )
-    .run(subject.id, newTask.question, newTask.answer, newTask.explain);
-
-  db.prepare('INSERT INTO ai_generations (user_id, task_id) VALUES (?, ?)').run(
-    req.user.id,
-    result.lastInsertRowid
-  );
-
-  res.status(201).json({
-    task: { id: result.lastInsertRowid, ...newTask, source: 'ai' },
-    remaining: usage.remaining - 1,
-  });
 });
 
 router.post('/check', checkLimiter, async (req, res) => {
@@ -215,6 +122,74 @@ router.post('/check', checkLimiter, async (req, res) => {
   );
 
   res.json({ ...check, remaining: usage.remaining - 1 });
+});
+
+router.get('/agent/limit', (req, res) => {
+  const usage = getAgentUsage(req.user.id);
+  res.json({
+    used: usage.used,
+    limit: usage.limit,
+    remaining: usage.globalFull ? 0 : usage.remaining,
+  });
+});
+
+router.post('/agent', agentLimiter, async (req, res) => {
+  const messages = req.body.messages;
+
+  if (!Array.isArray(messages) || messages.length === 0) {
+    return res.status(400).json({ error: 'Hiányzó üzenet!' });
+  }
+
+  const history = messages
+    .slice(-10)
+    .filter(
+      (m) =>
+        ['user', 'assistant'].includes(m.role) &&
+        typeof m.content === 'string' &&
+        m.content.trim() !== ''
+    )
+    .map((m) => ({ role: m.role, content: m.content.slice(0, 2000) }));
+
+  if (history.length === 0 || history[history.length - 1].role !== 'user') {
+    return res
+      .status(400)
+      .json({ error: 'Az utolsó üzenetnek a tiednek kell lennie!' });
+  }
+
+  if (!process.env.AI_API_KEY) {
+    return res
+      .status(503)
+      .json({ error: 'Az AI tanulótárs nincs beállítva a szerveren.' });
+  }
+
+  const usage = getAgentUsage(req.user.id);
+
+  if (usage.remaining === 0) {
+    return res.status(429).json({
+      error: `Elérted a napi ${usage.limit} üzenetes limitet. Holnap folytathatjuk!`,
+    });
+  }
+
+  if (usage.globalFull) {
+    return res.status(429).json({
+      error: 'Ma már elfogyott az alkalmazás AI-kerete.',
+    });
+  }
+
+  let result;
+  try {
+    result = await runAgent(req.user.id, history);
+  } catch (err) {
+    return res.status(503).json({
+      error: 'Az AI most nem érhető el. Próbáld újra később!',
+    });
+  }
+
+  db.prepare(
+    'INSERT INTO ai_agent_messages (user_id, tool_calls) VALUES (?, ?)'
+  ).run(req.user.id, result.toolCalls.length);
+
+  res.json({ ...result, remaining: usage.remaining - 1 });
 });
 
 export default router;

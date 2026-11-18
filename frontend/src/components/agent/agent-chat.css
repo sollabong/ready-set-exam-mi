@@ -1,0 +1,192 @@
+.agent-open-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #7b5cff, #00c6ff);
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+.agent-open-btn:hover {
+  transform: scale(1.05);
+}
+
+.agent-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  height: 560px;
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.agent-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  background: linear-gradient(90deg, #7b5cff, #00c6ff);
+  color: white;
+}
+
+.agent-header h3 {
+  font-size: 1.1rem;
+}
+
+.agent-header small {
+  opacity: 0.85;
+}
+
+.agent-header-buttons {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.agent-icon-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.agent-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  background: var(--bg-light);
+}
+
+.agent-welcome p {
+  margin-bottom: var(--spacing-md);
+  color: var(--text-muted);
+}
+
+.agent-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.agent-suggestions button {
+  text-align: left;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--primary-color);
+  border-radius: 20px;
+  background: white;
+  color: var(--primary-color);
+  cursor: pointer;
+}
+
+.agent-suggestions button:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+.agent-message {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.agent-message.user {
+  align-items: flex-end;
+}
+
+.agent-message.assistant {
+  align-items: flex-start;
+}
+
+.agent-bubble {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  white-space: pre-wrap;
+  line-height: 1.4;
+}
+
+.agent-message.user .agent-bubble {
+  background: var(--primary-color);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.agent-message.assistant .agent-bubble {
+  background: white;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-bottom-left-radius: 4px;
+}
+
+.agent-thinking {
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.agent-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.agent-tool {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #ece8ff;
+  color: #4b3aa8;
+  font-family: monospace;
+}
+
+.agent-error {
+  color: #d9534f;
+  font-weight: bold;
+}
+
+.agent-input {
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  border-top: 1px solid var(--border-color);
+}
+
+.agent-input input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  font-family: inherit;
+}
+
+.agent-input button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 20px;
+  background: var(--primary-color);
+  color: white;
+  cursor: pointer;
+}
+
+.agent-input button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

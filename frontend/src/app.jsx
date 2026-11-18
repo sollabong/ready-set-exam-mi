@@ -16,6 +16,7 @@ import LoginModal from './components/ui/login-modal';
 import SignUpModal from './components/ui/signup-modal';
 import Dashboard from './components/dashboard/dashboard';
 import LoggedOutView from './components/layout/logged-out-view';
+import AgentChat from './components/agent/agent-chat';
 
 function App() {
   const [selectedSubject, setSelectedSubject] = useState(null);
@@ -104,6 +105,7 @@ function App() {
             <Route path="/" element={<Navigate to="/generator" />} />
           </Routes>
         </main>
+        {user && <AgentChat />}
       </div>
     </Router>
   );
