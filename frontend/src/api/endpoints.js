@@ -16,4 +16,7 @@ export const Endpoints = {
   getProgress: () => api.get('/progress'),
 
   getUserStats: () => api.get('/progress/stats'),
+
+  getAiLimit: () => api.get('/ai/limit'),
+  generateAiTask: (subjectId) => api.post('/ai/tasks', { subjectId }),
 };

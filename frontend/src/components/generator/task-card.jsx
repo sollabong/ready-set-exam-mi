@@ -1,16 +1,29 @@
 import { useState } from 'react';
 import './task-card.css';
 
-const TaskCard = ({ task, status, onStatusChange, onNext }) => {
+const TaskCard = ({
+  task,
+  status,
+  onStatusChange,
+  onNext,
+  onAiNext,
+  aiLoading,
+  aiDisabled,
+}) => {
   const [showSolution, setShowSolution] = useState(false);
 
   return (
     <div className="task-card">
-      {status && (
-        <div className={`status-badge ${status}`}>
-          {status === 'learned' ? 'MEGTANULT' : 'ISMÉTLENDŐ'}
-        </div>
-      )}
+      <div className="task-badges">
+        {task.source === 'ai' && (
+          <div className="ai-badge">✨ MI által generált</div>
+        )}
+        {status && (
+          <div className={`status-badge ${status}`}>
+            {status === 'learned' ? 'MEGTANULT' : 'ISMÉTLENDŐ'}
+          </div>
+        )}
+      </div>
       <h2 className="task-question">{task.question}</h2>
 
       {!showSolution ? (
@@ -46,6 +59,9 @@ const TaskCard = ({ task, status, onStatusChange, onNext }) => {
             </button>
             <button className="btn-next" onClick={onNext}>
               KÖVETKEZŐ FELADAT
+            </button>
+            <button className="btn-ai" onClick={onAiNext} disabled={aiDisabled}>
+              {aiLoading ? '⏳ Az MI gondolkodik...' : '✨ ÚJ MI FELADAT'}
             </button>
           </div>
         </div>

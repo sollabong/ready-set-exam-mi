@@ -21,7 +21,8 @@ CREATE TABLE IF NOT EXISTS tasks (
   subject_id TEXT NOT NULL REFERENCES subjects (id),
   question TEXT NOT NULL,
   answer TEXT NOT NULL,
-  explain TEXT
+  explain TEXT,
+  source TEXT NOT NULL DEFAULT 'manual'
 );
 
 CREATE TABLE IF NOT EXISTS user_task_progress (
@@ -30,4 +31,11 @@ CREATE TABLE IF NOT EXISTS user_task_progress (
   status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'learned', 'repeat')),
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (user_id, task_id)
+);
+
+CREATE TABLE IF NOT EXISTS ai_generations (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER REFERENCES users (id) ON DELETE SET NULL,
+  task_id INTEGER REFERENCES tasks (id) ON DELETE SET NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

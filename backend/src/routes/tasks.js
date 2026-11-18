@@ -12,7 +12,7 @@ router.get('/', (req, res) => {
 
   const tasks = db
     .prepare(
-      'SELECT id, question, answer, explain FROM tasks WHERE subject_id = ?'
+      'SELECT id, question, answer, explain, source FROM tasks WHERE subject_id = ?'
     )
     .all(subjectId);
 

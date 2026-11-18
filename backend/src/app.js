@@ -4,6 +4,7 @@ import subjectsRouter from './routes/subjects.js';
 import authRouter from './routes/auth.js';
 import tasksRouter from './routes/tasks.js';
 import progressRouter from './routes/progress.js';
+import aiRouter from './routes/ai.js';
 
 const app = express();
 
@@ -15,6 +16,7 @@ app.use('/api/subjects', subjectsRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/tasks', tasksRouter);
 app.use('/api/progress', progressRouter);
+app.use('/api/ai', aiRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Nem található.' });

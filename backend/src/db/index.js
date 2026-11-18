@@ -16,6 +16,11 @@ const schema = fs.readFileSync(
 );
 db.exec(schema);
 
+const taskColumns = db.prepare('PRAGMA table_info(tasks)').all();
+if (!taskColumns.some((column) => column.name === 'source')) {
+  db.exec("ALTER TABLE tasks ADD COLUMN source TEXT NOT NULL DEFAULT 'manual'");
+}
+
 const tasks = JSON.parse(
   fs.readFileSync(new URL('./tasks.json', import.meta.url), 'utf8')
 );

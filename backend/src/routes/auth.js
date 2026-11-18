@@ -1,10 +1,17 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import rateLimit from 'express-rate-limit';
 import db from '../db/index.js';
 import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  message: { error: 'Túl sok próbálkozás, próbáld újra később!' },
+});
 
 function createToken(user) {
   return jwt.sign({ id: user.id, email: user.email }, process.env.JWT_SECRET, {
@@ -12,7 +19,7 @@ function createToken(user) {
   });
 }
 
-router.post('/register', (req, res) => {
+router.post('/register', authLimiter, (req, res) => {
   const email = req.body.email?.trim().toLowerCase();
   const password = req.body.password;
 
@@ -48,7 +55,7 @@ router.post('/register', (req, res) => {
   });
 });
 
-router.post('/login', (req, res) => {
+router.post('/login', authLimiter, (req, res) => {
   const email = req.body.email?.trim().toLowerCase();
   const password = req.body.password;
 

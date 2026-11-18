@@ -115,3 +115,33 @@
   border: 1px solid #00ffd5;
   color: #00ffd5;
 }
+
+.task-badges {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.ai-badge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius);
+  font-size: 0.6rem;
+  background: linear-gradient(90deg, #7b5cff, #00c6ff);
+  color: white;
+}
+
+.btn-ai {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--border-radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: linear-gradient(90deg, #7b5cff, #00c6ff);
+  color: white;
+}
+
+.btn-ai:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
