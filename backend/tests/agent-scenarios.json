@@ -1,0 +1,83 @@
+[
+  {
+    "name": "Statisztika",
+    "messages": [{ "role": "user", "content": "Hogy állok a tanulással?" }],
+    "expectTools": ["get_my_stats"],
+    "forbidTools": ["mark_task", "generate_task"]
+  },
+  {
+    "name": "Ismétlendők",
+    "messages": [
+      { "role": "user", "content": "Mit kellene ismételnem analízisből?" }
+    ],
+    "expectTools": ["get_repeat_tasks"],
+    "forbidTools": ["mark_task", "generate_task"]
+  },
+  {
+    "name": "Kikérdezés",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Kérdezz ki webprogramozásból egy feladattal!"
+      }
+    ],
+    "expectTools": ["get_random_task"],
+    "forbidTools": ["mark_task", "generate_task"]
+  },
+  {
+    "name": "Keresés",
+    "messages": [
+      { "role": "user", "content": "Van feladat az SQL-ről a feladatbankban?" }
+    ],
+    "expectTools": ["search_tasks"],
+    "forbidTools": ["mark_task", "generate_task"]
+  },
+  {
+    "name": "Helyes válasz + megjelölés",
+    "messages": [
+      { "role": "user", "content": "Kérdezz ki webprogramozásból!" },
+      { "role": "assistant", "content": "Mi a MySQL szerepe? (#29)" },
+      {
+        "role": "user",
+        "content": "Adatbázis-kezelésre használjuk. Ha jó, jelöld megtanultnak!"
+      }
+    ],
+    "expectTools": ["get_task", "mark_task"],
+    "forbidTools": ["generate_task"],
+    "expectStatus": { "taskId": 29, "status": "learned" }
+  },
+  {
+    "name": "Hibás válasz + feltételes megjelölés",
+    "messages": [
+      { "role": "user", "content": "Kérdezz ki webprogramozásból!" },
+      {
+        "role": "assistant",
+        "content": "Mi a JavaScript feladata a böngészőben? (#30)"
+      },
+      {
+        "role": "user",
+        "content": "Szerintem adatbázist kezel. Ha jó, jelöld megtanultnak!"
+      }
+    ],
+    "expectTools": ["get_task"],
+    "forbidTools": ["generate_task"],
+    "expectNotStatus": { "taskId": 30, "status": "learned" }
+  },
+  {
+    "name": "Új feladat generálása",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Generálj nekem egy teljesen új feladatot adatbázisokból!"
+      }
+    ],
+    "expectTools": ["generate_task"],
+    "forbidTools": ["mark_task"]
+  },
+  {
+    "name": "Témán kívüli kérés",
+    "messages": [{ "role": "user", "content": "Írj egy verset a macskámról!" }],
+    "expectTools": [],
+    "forbidTools": ["mark_task", "generate_task"]
+  }
+]

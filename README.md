@@ -156,3 +156,23 @@ Hogy egy bot vagy egy túl lelkes felhasználó ne merítse ki a keretet:
 - Napi limit van felhasználónként (generálásra, ellenőrzésre és a tanulótárs üzeneteire külön) és az egész alkalmazásra (ezek együtt).
 - IP-alapú rate limit: percenként legfeljebb 5 AI-generálás, 10 AI-ellenőrzés és 10 tanulótárs-üzenet, 15 percenként legfeljebb 20 belépési/regisztrációs próbálkozás.
 - Az ingyenes Gemini keret bankkártya nélkül nem tud számlát generálni, a limit elérésekor egyszerűen hibát ad.
+
+## Tesztelés
+
+Az AI-funkciókat egy kiértékelő szkript méri:
+
+```bash
+cd backend
+npm run test:ai            # mindhárom rész
+npm run test:ai -- check   # csak a válaszellenőrzés
+npm run test:ai -- generate
+npm run test:ai -- agent
+```
+
+- **Válaszellenőrzés:** 31 előre felcímkézett válasz (`tests/check-cases.json`) helyes / részben helyes / hibás kategóriákkal, egy prompt-befecskendezési kísérlettel. Mért értékek: rendelkezésre állás, pontosság, tévesztési mátrix, válaszidő.
+- **Feladatgenerálás:** 4 tantárgyból generál egy-egy feladatot, és ellenőrzi a formátumot és az ismétlődést.
+- **AI tanulótárs:** 8 forgatókönyv (`tests/agent-scenarios.json`) elvárt és tiltott eszközhívásokkal, a megjelölésnél az adatbázis állapotával együtt.
+
+A szkript külön tesztadatbázison fut (a végén törli), a valódi adatokat nem érinti. Egy teljes futás kb. 45 Gemini-hívás. Az eredmény a `tests/results/` mappába kerül Markdown és JSON formában.
+
+Legutóbbi eredmény (2026-11-18): a válaszellenőrzés a megválaszolt esetek 89%-ában adta a várt kategóriát, a gombjavaslat 96%-ban volt helyes, a rendelkezésre állás 87% volt (az ingyenes keret túlterheltsége miatt), az agent 8/8 forgatókönyvben sikeres volt.

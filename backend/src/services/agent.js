@@ -185,7 +185,8 @@ function getMyStats(userId) {
 }
 
 function getRepeatTasks(userId, args) {
-  let sql = `SELECT t.id, t.subject_id, t.question FROM tasks t
+  let sql = `SELECT t.id, t.subject_id, s.name AS subject_name, t.question FROM tasks t
+    JOIN subjects s ON t.subject_id = s.id
     JOIN user_task_progress p ON p.task_id = t.id
     WHERE p.user_id = ? AND p.status = 'repeat'`;
   const params = [userId];
@@ -199,11 +200,13 @@ function getRepeatTasks(userId, args) {
 }
 
 function searchTasks(args) {
-  let sql = 'SELECT id, subject_id, question FROM tasks WHERE question LIKE ?';
+  let sql = `SELECT t.id, t.subject_id, s.name AS subject_name, t.question FROM tasks t
+    JOIN subjects s ON t.subject_id = s.id
+    WHERE t.question LIKE ?`;
   const params = [`%${args.query ?? ''}%`];
 
   if (args.subject_id) {
-    sql += ' AND subject_id = ?';
+    sql += ' AND t.subject_id = ?';
     params.push(args.subject_id);
   }
 
@@ -211,12 +214,13 @@ function searchTasks(args) {
 }
 
 function getRandomTask(userId, args) {
-  let sql =
-    'SELECT id, subject_id, question, answer, explain FROM tasks WHERE subject_id = ?';
+  let sql = `SELECT t.id, t.subject_id, s.name AS subject_name, t.question, t.answer, t.explain FROM tasks t
+    JOIN subjects s ON t.subject_id = s.id
+    WHERE t.subject_id = ?`;
   const params = [args.subject_id];
 
   if (args.only_not_learned) {
-    sql += ` AND id NOT IN (SELECT task_id FROM user_task_progress WHERE user_id = ? AND status = 'learned')`;
+    sql += ` AND t.id NOT IN (SELECT task_id FROM user_task_progress WHERE user_id = ? AND status = 'learned')`;
     params.push(userId);
   }
 
@@ -227,7 +231,7 @@ function getRandomTask(userId, args) {
 function getTask(args) {
   const task = db
     .prepare(
-      'SELECT id, subject_id, question, answer, explain FROM tasks WHERE id = ?'
+      'SELECT t.id, t.subject_id, s.name AS subject_name, t.question, t.answer, t.explain FROM tasks t JOIN subjects s ON t.subject_id = s.id WHERE t.id = ?'
     )
     .get(args.task_id);
   return task ?? { error: 'Nincs ilyen feladat.' };

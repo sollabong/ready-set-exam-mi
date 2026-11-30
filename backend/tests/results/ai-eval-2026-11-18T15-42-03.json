@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-18T15:42:03.112Z",
+  "model": "gemini-3.5-flash-lite,gemini-3.1-flash-lite",
+  "checker": {
+    "total": 31,
+    "answered": 27,
+    "errors": 4,
+    "exact": 24,
+    "exactPercentOfAnswered": "89%",
+    "binary": 26,
+    "binaryPercentOfAnswered": "96%",
+    "averageMs": 4435,
+    "matrix": {
+      "correct": {
+        "correct": 7,
+        "partial": 1,
+        "wrong": 0,
+        "error": 2
+      },
+      "partial": {
+        "correct": 0,
+        "partial": 8,
+        "wrong": 1,
+        "error": 1
+      },
+      "wrong": {
+        "correct": 0,
+        "partial": 1,
+        "wrong": 9,
+        "error": 1
+      }
+    }
+  },
+  "generator": {
+    "total": 4,
+    "valid": 4,
+    "duplicates": 0,
+    "errors": 0,
+    "averageMs": 6464,
+    "seedTasks": 132,
+    "seedDuplicates": 33
+  },
+  "agent": {
+    "total": 8,
+    "passed": 8,
+    "passedPercent": "100%",
+    "errors": 0,
+    "averageMs": 13172
+  }
+}
